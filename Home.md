@@ -3,8 +3,6 @@
 Welcome to the documentation for WyvernJS. Please see the side panel for docs regarding the four modules, below is a quickstart.
 
 ## Quickstart and Install
-Just download the files in `/main` include whichever features you like (no need for all four) as either `ES modules` or just plain `<script>` tags.
-
 **NPM:**
 ```cmd
 npm i @mchen_dragon/wyvernjs

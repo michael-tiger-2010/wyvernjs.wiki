@@ -1,0 +1,265 @@
+The TianFeng library (`tf`) provides utility functions for JSX-like DOM tree creation, state management, and common JavaScript tasks. By default, all methods are attached to `window` unless configured otherwise.
+
+---
+
+#### 🚩 **tf.init([context], [options])**
+Initializes TianFeng utilities in the specified context.
+
+**Parameters:**
+- `context` (Object, *optional*): Target object for attaching utilities (default: `window`)
+- `options` (Object, *optional*): Configuration flags for utilities:
+  ```js
+  {
+    selector: boolean,       // DOM selector ($)
+    setTask: boolean,        // Task scheduler
+    persist: boolean,        // Persistent storage
+    bodyInWindow: boolean,   // Shortcut to document.body
+    query: boolean,          // URL query manager
+    validate: boolean,       // Validation helpers
+    conform: boolean,        // Input formatting
+    fetchhelp: boolean,      // Fetch utilities
+    safeJSON: boolean,       // JSON parsing
+    throttle: boolean,       // Function throttling
+    device: boolean,         // Device detection
+    tree: boolean,           // DOM creation
+    stores: boolean          // State management
+  }
+  ```
+  *All options default to `true` if omitted.*
+
+**Example:**
+```js
+tf.init(myApp, {persist: false, device: true});
+```
+
+---
+
+### ✏️ **DOM Utilities**
+Easy way to select elements. JQuery-like syntax.
+
+#### **`$(selector: string): Element | NodeList`** (selector)
+Enhanced DOM selector:
+- `#id` → `getElementById()`
+- `.class+` → `querySelectorAll()` (Use as a shortnhand. Not standard CSS.)
+- `tag` → `querySelector()`
+
+**Example:**
+```js
+$('#header');          // Single element
+$('.item+');           // NodeList of matches
+```
+
+---
+
+### ⏰ **Task Scheduling** (setTask)
+A more fleshed-out `setInterval()`.
+
+#### **`setTask(fn: function, delay: number, args?: Array, iterations?: number): Symbol`**
+Improved `setInterval` with control object.
+
+**Control Object:**
+```js
+{
+  stop: () => void,     // Cancels the task
+  iterations: number    // Total iterations
+}
+```
+
+#### **`clearTask(id: Symbol): void`**
+Cancels a scheduled task.
+
+#### **`changeTask(id: Symbol, {delay: number}): void`**
+Modifies task delay.
+
+**Example:**
+```js
+const task = setTask(() => {
+  console.log("Running!");
+  if(this.iterations > 20){
+    this.stop();
+  }
+}, 1000);
+
+clearTask(task);  // Cancel task
+```
+
+---
+
+### 📦 **Persistent Storage** (persist)
+Proxy-based `localStorage` wrapper.
+
+**Usage:**
+```js
+persist.user = {name: "John"};  // Auto-saves to localStorage
+console.log(persist.user);      // Retrieves value
+```
+
+---
+
+### 🔗 **URL Utilities** (query)
+Query parameter manager.
+
+**Methods:**
+```js
+query.page = 2;          // Sets ?page=2
+console.log(query.page); // Reads value
+delete query.page;       // Removes parameter
+```
+
+---
+
+### ✅ **Validation** (validate)
+Regex-based validators with auto-form binding.
+
+**Methods:**
+```js
+validate.email("test@example.com");  // → true/false
+validate.phone("+1234567890");       // → true/false
+```
+
+**Supported Types:**
+`required`, `email`, `phone`, `alphabetic`, `numeric`, `password`, `url`, `creditCard`, `zipCode`, `date`
+
+---
+
+### ❎ **Input Formatting** (conform)
+Formats input values.
+
+**Methods:**
+```js
+conform.phone("1234567890");    // → "(123) 456-7890"
+conform.date("2023-05-01");     // → "2023-05-01"
+conform.email("Test@DOM.com");  // → "test@dom.com"
+```
+
+**Supported Types:** `phone`, `date`, `url`, `email`, `alphabetic`, `creditCard`, `simplePhone`
+
+---
+
+### 🫴 **Fetch Helpers** (fetchhelp)
+Removes the extra `.then()` from `fetch()`.
+
+#### **`fetchJson(url: string, options?: Object): Promise<Object>`**
+Fetches and parses JSON. Rejects promise on error.
+
+#### **`fetchText(url: string, options?: Object): Promise<string>`**
+Fetches text response. Rejects promise on error.
+
+#### **`fetchFresh(url: string, options?: Object): Promise<string>`**
+Cache-busting fetch with `?refresh=timestamp`. Rejects promise on error.
+
+---
+
+### 🛟 **Safe JSON Parsing** (safeJSON)
+
+#### **`safeParse(json: string): any`**
+Returns parsed JSON or `"[Unparseable JSON]"` on error.
+
+---
+
+### ⏳ **Throttling** (throttle)
+
+#### **`throttle(fn: function, delay: number, options?: {leading: boolean, trailing: boolean}): function`**
+Creates a throttled function.
+
+**Example:**
+```js
+window.addEventListener('resize', throttle(updateLayout, 100));
+```
+
+---
+
+### 📱 **Device Detection** (device)
+Live device/browser information.
+
+**Properties:**
+```js
+isTouch: boolean,
+touchPoints: number,
+
+isDarkMode: boolean,
+isLightMode: boolean,
+
+isOffline: boolean,
+connection: object: {
+    effectiveType: navigator.connection.effectiveType,
+    saveData: navigator.connection.saveData,
+    downlink: navigator.connection.downlink,
+    rtt: navigator.connection.rtt
+} | void,
+
+isMobile: boolean,
+isDesktop: boolean,
+
+browser: {
+    isChrome: boolean,
+    isFirefox: boolean,
+    isSafari: boolean,
+    isEdge: boolean,
+    isIE: boolean
+},
+
+os: {
+    isWindows: boolean,
+    isMac: boolean,
+    isLinux: boolean,
+    isiOS: boolean,
+    isAndroid: boolean
+},
+
+screen: {
+    width: number,
+    height: number,
+    orientation: string,
+    pixelRatio: number
+},
+
+viewport: {
+    width: number,
+    height: number
+},
+
+battery: number,
+
+hasGeolocation: boolean,
+```
+
+---
+
+### ✏️ **DOM Creation** (tree)
+
+#### **`tree(definition: Array | Array[], parent?: Element): Element[]`**
+JSX-like DOM builder. Return will always be an array, so for single elements do `[0]`.
+
+**Syntax:**
+```js
+["tag", {attr: "value"}, "text" | [childNodes]]
+```
+
+**Example:**
+```js
+const el = tree(
+  ["div", {class: "card"}, [
+    ["h1", {}, "Hello World"],
+    ["p", {}, "Content here"]
+  ]
+)[0];
+```
+
+---
+
+### 🎲 **State Management** (stores)
+
+#### **`createStore(initialState: Object): Proxy`**
+Creates an observable state container.
+
+**Usage:**
+```js
+const store = createStore({count: 0});
+
+store.when("count").tell((value) => {
+  console.log(`Count changed to ${value}`);
+});
+
+store.count = 5;  // Triggers callback
+```

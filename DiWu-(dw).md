@@ -19,7 +19,7 @@ DOM utility library simplifying element manipulation, events, animations, and st
    el.once('load', initComponent);
    ```
 
-3. **`promiseMeOnce(eventType: string, listener?: Function, options?: Object): Promise`**
+3. **`promiseMeOnce(eventType: string, listener?: Function, options?: Object): Promise`**  
    Same as once, but returns a promise that resolves on the event.
    ```js
    console.log('click the button!');
@@ -147,7 +147,7 @@ DOM utility library simplifying element manipulation, events, animations, and st
     el.toggle();
     ```
 
-23. **`wait(ms: number): Promise`**
+23. **`wait(ms: number): Promise`**  
     Waits in a promise chain. 
     ```
     fetch('/api/json').wait(300).then()

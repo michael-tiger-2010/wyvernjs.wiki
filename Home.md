@@ -1,4 +1,3 @@
-# WyvernJS Wiki
 Welcome to the documentation for WyvernJS. Please see the side panel for docs regarding the four modules, below is a quickstart.
 
 ## Quickstart

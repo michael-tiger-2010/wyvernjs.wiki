@@ -30,6 +30,8 @@ Log messages with severity levels. All logs are stored internally and output to 
 5. ‼️ **`sh.dire(statement: any, context?: any): void`**  
    Logs a critical message (highest severity).  
 
+**Note:** Context can be any type, but if serialized it will be converted using `JSON.stringify()`.
+
 ---
 
 #### ⌚ **Benchmarking (`time`)**  
@@ -41,8 +43,9 @@ Measures code performance. Each benchmark is identified by a unique label.
 
 2. 🚩 **`sh.time.<label>.step(flag: number): void`**  
    Records a timing step within the benchmark for `label`.  
-   - `flag`: Numeric identifier for the step. Normally used to track progress in a loop.  
-   - Throws error if benchmark doesn’t exist or exceeds 1000 steps.  
+   - `flag`: Numeric identifier for the step. Normally used to track progress in a loop.   
+     **`flag` must be numeric. This is for performance reasons.**  
+   - Throws error if benchmark doesn’t exist or exceeds 1000 steps, for memory reasons.  
 
 3. 📘 **`sh.time.<label>.stop(): void`**  
    Stops the benchmark for `label`, logs results (with step details), and deletes the benchmark.  
@@ -99,6 +102,7 @@ sh.createLogHolder();
 ```
 
 ### 📃 **Sample `sh.outputLogs()` output**
+**Note:** If `serialize` is true (default) the object will be serialized to a string. If not, the raw object will be passed back.
 ```json
 [
     {"msg":"[debug] test","label":"debug","context":"\"none\""},

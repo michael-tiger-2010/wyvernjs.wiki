@@ -22,7 +22,8 @@ Initializes TianFeng utilities in the specified context.
     throttle: boolean,       // Function throttling
     device: boolean,         // Device detection
     tree: boolean,           // DOM creation
-    stores: boolean          // State management
+    stores: boolean,         // State management
+    async: boolean           // Async/Await Utils
   }
   ```
   *All options default to `true` if omitted.*
@@ -263,3 +264,44 @@ store.when("count").tell((value) => {
 
 store.count = 5;  // Triggers callback
 ```
+
+---
+
+### ⏳ Async/Await Utils
+Collection of utilities for Promises and asynchronous code.
+
+#### **`wait(ms: number): Promise`**  
+Resolves in provided `ms`. Uses `setTimeout()` so browser-based restrictions exist.
+
+#### **`waitUntil(targetTime: Date | number): Promise`**
+`targetTime` can be a Date or a JS Unix Timestamp.  
+Resolves when the time is reached. Uses `wait()` internally.
+
+#### **`waitFrame(): Promise`**
+Waits 1 frame, using `setTimeout(,0)`. 
+
+#### **`retry(action: Function, options?: object): Promise`**
+Retries action with exponential backoff.
+`options` can be:
+```js
+{
+   retries: number | 3,          // Max retries
+   delay: number | 1000,         // Delay in msfor 1st retry
+   backoff: number | 2,          // Exponential delay increase for further retries.
+                                 // (exponential backoff)
+   shouldRetry: Function | 
+                Function-> true  // Function that returns boolean. If false retry will be canceled.
+}
+```
+
+#### **`parallel(tasks, options: object): Promise`**
+Runs promises in parallel
+`options` can be:
+```js
+{
+   concurrency: number | 5   // Max promises running at once
+}
+```
+
+#### **`sequence(tasks)`**
+Runs promises in sequence.

@@ -19,7 +19,15 @@ DOM utility library simplifying element manipulation, events, animations, and st
    el.once('load', initComponent);
    ```
 
-3. **`off(eventType?: string | string[] | '*', listener?: Function): Element`**  
+3. **`promiseMeOnce(eventType: string, listener?: Function, options?: Object): Promise`**
+   Same as once, but returns a promise that resolves on the event.
+   ```js
+   console.log('click the button!');
+   await button1.promiseMeOnce('click')
+   console.log('you win!')
+   ```
+
+4. **`off(eventType?: string | string[] | '*', listener?: Function): Element`**  
    Removes event listener(s). Use `'*'` to remove all listeners.  
    ```js
    el.off('click', handleClick); // Remove specific listener
@@ -27,116 +35,122 @@ DOM utility library simplifying element manipulation, events, animations, and st
    el.off('*');                  // Remove all listeners
    ```
 
-4. **`animateTo(animation: Object | Object[], duration: number, easing?: string, iterations?: number): Element`**  
+5. **`animateTo(animation: Object | Object[], duration: number, easing?: string, iterations?: number): Element`**  
    Applies CSS animation. Applies final state post-animation.  
    ```js
    el.animateTo({ opacity: 0 }, 500, 'ease-in');
    ```
 
-5. **`addChildren(children: Element[]): Element`**  
+6. **`addChildren(children: Element[]): Element`**  
    Appends multiple child elements.  
    ```js
    el.addChildren([child1, child2]);
    ```
 
-6. **`appendTo(parent: Element): Element`**  
+7. **`appendTo(parent: Element): Element`**  
    Appends the element to a parent.  
    ```js
    newEl.appendTo(document.body);
    ```
 
-7. **`prependTo(parent: Element): Element`**  
+8. **`prependTo(parent: Element): Element`**  
    Prepends the element to a parent.  
    ```js
    newEl.prependTo(parent);
    ```
 
-8. **`replaceAs(newElement: Element): Element`**  
+9. **`replaceAs(newElement: Element): Element`**  
    Replaces the element with `newElement`. Returns `newElement`.  
    ```js
    const newEl = oldEl.replaceAs(createElement('div'));
    ```
 
-9. **`empty(): Element`**  
+10. **`empty(): Element`**  
    Clears all child nodes.  
    ```js
    el.empty();
    ```
 
-10. **`prepend(node: string | Element | Element[]): Element`**  
+11. **`prepend(node: string | Element | Element[]): Element`**  
     Inserts content at the start of the element.  
     ```js
     el.prepend('Header');
     el.prepend([child1, child2]);
     ```
 
-11. **`append(node: string | Element | Element[]): Element`**  
+12. **`append(node: string | Element | Element[]): Element`**  
     Appends content to the element.  
     ```js
     el.append('Footer');
     el.append([child1, child2]);
     ```
 
-12. **`text(content: string): Element`**  
+13. **`text(content: string): Element`**  
     Sets text content.  
     ```js
     el.text('Hello World');
     ```
 
-13. **`html(content: string): Element`**  
+14. **`html(content: string): Element`**  
     Sets inner HTML.  
     ```js
     el.html('<div>Content</div>');
     ```
 
-14. **`setAttrs(attrs: Object | string, value?: string): Element`**  
+15. **`setAttrs(attrs: Object | string, value?: string): Element`**  
     Sets attributes. Accepts an object or key/value pair.  
     ```js
     el.setAttrs({ id: 'box', 'data-info': '42' });
     el.setAttrs('id', 'box');
     ```
 
-15. **`setClasses(classes: string | string[]): Element`**  
+16. **`setClasses(classes: string | string[]): Element`**  
     Adds class(es).  
     ```js
     el.setClasses('active');
     el.setClasses(['active', 'highlighted']);
     ```
 
-16. **`removeClasses(classes: string | string[]): Element`**  
+17. **`removeClasses(classes: string | string[]): Element`**  
     Removes class(es).  
     ```js
     el.removeClasses('disabled');
     ```
 
-17. **`css(styles: Object): Element`**  
+18. **`css(styles: Object): Element`**  
     Applies inline styles.  
     ```js
     el.css({ color: 'red', fontSize: '20px' });
     ```
 
-18. **`thendo(callback: Function): Element`**  
+19. **`thendo(callback: Function): Element`**  
     Triggers callback after CSS transitions/animations/media events.  
     ```js
     el.animateTo({ opacity: 0 }).thendo(() => el.hide());
     ```
 
-19. **`hide(): Element`**  
+20. **`hide(): Element`**  
     Hides element (stores original `display` value as `data-originalDisplay`).  
     ```js
     el.hide();
     ```
 
-20. **`show(displayType?: string): Element`**  
+21. **`show(displayType?: string): Element`**  
     Shows element. Uses given display if supplied, else original `display` or falls back to `'block'`.  
     ```js
     el.show('flex');
     ```
 
-21. **`toggle(displayType?: string): Element`**  
+22. **`toggle(displayType?: string): Element`**  
     Toggles visibility.  
     ```js
     el.toggle();
+    ```
+
+23. **`wait(ms: number): Promise`**
+    Waits in a promise chain. 
+    ```
+    fetch('/api/json').wait(300).then()
     ```
 
 ---

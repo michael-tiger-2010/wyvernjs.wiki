@@ -252,17 +252,31 @@ const el = tree(
 ### 🎲 **State Management** (stores)
 
 #### **`createStore(initialState: Object): Proxy`**
-Creates an observable state container.
+Creates an observable state container. Objects within will be turned into nested stores.
 
 **Usage:**
 ```js
-const store = createStore({count: 0});
+const store = createStore({count: 0, nest: {apple: 'taste good'}});
 
+// Attach to base store
 store.when("count").tell((value) => {
   console.log(`Count changed to ${value}`);
 });
 
+// Attach to nested store
+store.nest.when("apple").tell((value, target) => {
+  console.log(`Apples now ${value}`);
+})
+
+// Attach to all changes (including creation)
+store.nest.when("*").tell((prop, value, target) => {
+   console.log(`${prop} now ${value}`)
+})
+
 store.count = 5;  // Triggers callback
+
+store.nest.apple = 'taste wonderful' //=> "Apples now taste wonderful"
+store.nest.oranges = 'taste too sweet' //=> "oranges now taste too sweet"
 ```
 
 ---

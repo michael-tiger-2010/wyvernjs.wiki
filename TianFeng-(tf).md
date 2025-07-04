@@ -273,6 +273,8 @@ store.nest.when("*").tell((prop, value, target) => {
    console.log(`${prop} now ${value}`)
 })
 
+// that is equivalent to: store.when("nest.*").tell  
+
 store.count = 5;  // Triggers callback
 
 store.nest.apple = 'taste wonderful' //=> "Apples now taste wonderful"

@@ -385,7 +385,7 @@ route.remove('/profile/:id');  // Removes all callbacks for /profile/:id
 
 #### `route.guard(callback)`
 
-Registers a single guard function to control route transitions.
+Registers a guard function to control route transitions.
 
 * `callback` (*function*) — Receives `(to, from, cancel, shortcut)`:
 
@@ -403,6 +403,10 @@ route.guard((to, from, cancel, shortcut) => {
   }
 });
 ```
+
+#### `route.unguard(callback?: function = "*")`
+
+Removes guard function. Use `*` to remove all guards.
 
 #### `route.go(url)`
 

@@ -321,3 +321,142 @@ Runs promises in parallel
 
 #### **`sequence(tasks)`**
 Runs promises in sequence.
+
+### 🧭 **Routing Utilities** (`route`)
+
+Lightweight hash-based router with pattern matching, route guards, and programmatic navigation.
+
+Provides simple SPA-style routing using `location.hash`. Supports route parameters, wildcard captures, guard functions, and error handling. Routes can be registered, removed, and triggered manually.
+
+---
+
+#### **Initialization**
+
+##### `route.init(startUrl = location.hash.slice(1))`
+
+Initializes the router. Should be called once during app setup.
+
+* `startUrl` (*string*, optional) — Fallback route if `location.hash` is empty.
+
+**Example:**
+
+```js
+route.init('/home');
+```
+
+**Behavior:**
+
+* Sets up `hashchange` listener.
+* Navigates to current location or `startUrl`.
+* Triggers matching routes immediately.
+
+---
+
+### 🔑 **Route Registration & Removal**
+
+#### `route.when(url, callback)`
+
+Registers a callback for a specific route pattern.
+
+* `url` (*string*) — Route pattern (supports parameters and wildcards).
+* `callback` (*function*) — Called when route matches. Receives extracted params.
+
+**Example:**
+
+```js
+route.when('/profile/:id', (params) => {
+  console.log('Profile ID:', params.id);
+});
+
+route.when('/search/*', (params) => {
+  console.log('Wildcard:', params._wildcard);
+});
+```
+
+#### `route.remove(url, callback='*')`
+
+Removes a specific callback or all callbacks for a route.
+
+* `url` (*string*) — Route pattern to remove.
+* `callback` (*function* | `'*'`) — Specific callback or `'*'` to remove all.
+
+**Example:**
+
+```js
+route.remove('/profile/:id');  // Removes all callbacks for /profile/:id
+```
+
+#### `route.guard(callback)`
+
+Registers a single guard function to control route transitions.
+
+* `callback` (*function*) — Receives `(to, from, cancel, shortcut)`:
+
+  * `to`: Target route.
+  * `from`: Previous route.
+  * `cancel()`: Aborts navigation and returns to previous route.
+  * `shortcut(newUrl)`: Redirects immediately to `newUrl`.
+
+**Example:**
+
+```js
+route.guard((to, from, cancel, shortcut) => {
+  if (to.startsWith('/admin') && !user.isAdmin) {
+    cancel();
+  }
+});
+```
+
+#### `route.go(url)`
+
+Programmatically navigates to a new route. Supports relative segments (`.`, `..`).
+
+* `url` (*string*) — Target route.
+
+**Example:**
+
+```js
+route.go('/dashboard');
+route.go('..');  // Go up one level
+```
+
+#### `route.back()`
+
+Navigates to the previous route using browser history.
+
+#### `route.forward()`
+
+Navigates forward in browser history.
+
+#### Utilities
+
+* `route.normalizeUrl(url)` — Cleans and standardizes route paths.
+* `route.getLocation()` — Returns current route (without `#`).
+* `route.setLocation(url)` — Updates `location.hash`.
+* `route.testUrl(tested, against)` — Compares route patterns, extracts params.
+* `route.checkTrigger(url)` — Manually checks and triggers matching routes.
+* `route.urlToArr(url)` — Splits normalized URL into array segments.
+
+#### Internal
+
+* `route.registeredRoutes` — Object mapping route patterns to callbacks.
+* `route.notFoundPage` — Fallback route for unmatched paths (default: `'404'`).
+* `route.guardFunc` — Currently registered guard function (if any).
+* `route._initialized` — Tracks if router has been initialized.
+* `route._lastUrl` — Stores the previous route for comparison.
+
+**Events:**
+
+* `"routechange"` — Fired on successful navigation.
+* `"routererror"` — Fired when no matching route is found.
+
+**Example:**
+
+```js
+window.addEventListener('routechange', (e) => {
+  console.log('Navigated from', e.detail.from, 'to', e.detail.to);
+});
+```
+
+**Note:** This router is hash-based (`location.hash`) and ideal for SPA-like apps without requiring server-side route handling.
+

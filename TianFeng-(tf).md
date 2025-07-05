@@ -322,13 +322,14 @@ Runs promises in parallel
 #### **`sequence(tasks)`**
 Runs promises in sequence.
 
+---
+
 ### 🧭 **Routing Utilities** (`route`)
 
 Lightweight hash-based router with pattern matching, route guards, and programmatic navigation.
 
 Provides simple SPA-style routing using `location.hash`. Supports route parameters, wildcard captures, guard functions, and error handling. Routes can be registered, removed, and triggered manually.
 
----
 
 #### **Initialization**
 
@@ -349,10 +350,6 @@ route.init('/home');
 * Sets up `hashchange` listener.
 * Navigates to current location or `startUrl`.
 * Triggers matching routes immediately.
-
----
-
-### 🔑 **Route Registration & Removal**
 
 #### `route.when(url, callback)`
 
